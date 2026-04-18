@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Bài Tập Lịch Sử 10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .radio-custom:checked + div {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .radio-custom:checked + div .radio-dot {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+        .tf-radio:checked + label {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .tf-radio-false:checked + label {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-blue-700 text-white shadow-md p-4 flex-shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold"><i class="fas fa-book-open mr-2"></i> Ôn Tập Lịch Sử 10</h1>
+                <p class="text-blue-200 text-sm">Văn minh Đại Việt & Cộng đồng các dân tộc Việt Nam</p>
+            </div>
+            <div class="flex gap-4 w-full md:w-auto" id="student-info-form">
+                <input type="text" id="student-name" placeholder="Họ và tên học sinh..." class="px-3 py-2 rounded text-gray-800 w-full md:w-48 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <input type="text" id="student-class" placeholder="Lớp..." class="px-3 py-2 rounded text-gray-800 w-full md:w-32 focus:outline-none focus:ring-2 focus:ring-blue-300">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col md:flex-row max-w-7xl mx-auto w-full p-4 gap-4 overflow-hidden" id="main-container">
+        
+        <!-- Left: Question Area -->
+        <div class="flex-grow bg-white rounded-xl shadow-lg p-6 flex flex-col overflow-y-auto h-full" id="quiz-area">
+            <div class="mb-4 flex justify-between items-center border-b pb-2">
+                <span id="section-title" class="font-semibold text-blue-600 uppercase text-sm tracking-wider">Phần I: Bài 15</span>
+                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded" id="question-counter">Câu 1/56</span>
+            </div>
+            
+            <div id="question-content" class="flex-grow overflow-y-auto pr-2 scrollbar-hide">
+                <!-- Question will be injected here -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-6 flex justify-between border-t pt-4 flex-shrink-0">
+                <button id="btn-prev" class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i class="fas fa-chevron-left mr-2"></i> Câu trước
+                </button>
+                <button id="btn-next" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
+                    Câu tiếp <i class="fas fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Navigation Grid -->
+        <div class="w-full md:w-80 bg-white rounded-xl shadow-lg p-4 flex flex-col flex-shrink-0 h-64 md:h-full" id="sidebar-area">
+            <div class="text-center mb-4">
+                <h3 class="font-bold text-gray-700">Danh sách câu hỏi</h3>
+                <p class="text-xs text-gray-500 mt-1"><span id="answered-count">0</span>/<span id="total-count">0</span> đã làm</p>
+            </div>
+            <div class="flex-grow overflow-y-auto scrollbar-hide border rounded p-2 bg-gray-50">
+                <div id="question-grid" class="flex flex-wrap gap-2 justify-center">
+                    <!-- Grid items will be injected here -->
+                </div>
+            </div>
+            <button id="btn-submit" class="w-full mt-4 bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition shadow-md flex justify-center items-center">
+                <i class="fas fa-check-circle mr-2"></i> NỘP BÀI
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Result Container (Hidden initially) -->
+    <div id="result-container" class="hidden absolute inset-0 bg-gray-100 overflow-y-auto z-10 p-4 md:p-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-center text-white">
+                <h2 class="text-3xl font-bold mb-2">KẾT QUẢ BÀI LÀM</h2>
+                <div class="text-xl mb-4">Học sinh: <span id="res-name" class="font-bold text-yellow-300"></span> - Lớp: <span id="res-class" class="font-bold text-yellow-300"></span></div>
+                
+                <div class="inline-block bg-white text-blue-800 rounded-full w-32 h-32 flex items-center justify-center border-4 border-yellow-400 shadow-lg mx-auto">
+                    <span id="res-score" class="text-4xl font-extrabold">10.0</span>
+                </div>
+                <p id="res-remark" class="mt-4 text-lg font-medium text-blue-100"></p>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 inline-block">Chi tiết đáp án & Giải thích</h3>
+                    <button onclick="location.reload()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 font-medium">Làm lại bài</button>
+                </div>
+                <div id="review-content" class="space-y-8">
+                    <!-- Review items injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 transform transition-all">
+            <h3 id="modal-title" class="text-lg font-bold text-gray-900 mb-2">Thông báo</h3>
+            <p id="modal-message" class="text-gray-600 mb-6"></p>
+            <div class="flex justify-end gap-3" id="modal-buttons">
+                <!-- Buttons injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA DEFINITION ---
+        const quizData = [
+            // PHẦN I: BÀI 15
+            {
+                id: "15-1", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Nội dung nào sau đây <b>không</b> phản ánh đúng chính sách phát triển nông nghiệp của các triều đại phong kiến Việt Nam?",
+                options: [
+                    "A. Chú trọng khai hoang mở rộng diện tích canh tác.",
+                    "B. Đặt chức Hà đê sứ để chăm lo việc đê điều, trị thuỷ.",
+                    "C. Tổ chức lễ Tịch điền để khuyến khích sản xuất.",
+                    "D. Xóa bỏ chế độ tư hữu ruộng đất trong cả nước."
+                ],
+                correct: 3,
+                explanation: "D sai vì các triều đại phong kiến Việt Nam mặc dù coi trọng sở hữu ruộng đất công (ruộng đất thuộc về nhà nước/nhà vua), nhưng vẫn duy trì và công nhận chế độ tư hữu ruộng đất của nhân dân và địa chủ. Việc 'xóa bỏ' là không đúng với sự thật lịch sử."
+            },
+            {
+                id: "15-2", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Trung tâm buôn bán sầm uất nhất của Đại Việt trong các thế kỉ XI - XV là",
+                options: ["A. Phố Hiến.", "B. Hội An.", "C. Thanh Hà.", "D. Thăng Long."],
+                correct: 3,
+                explanation: "Thăng Long (kẻ chợ) với 36 phố phường là trung tâm buôn bán, kinh tế sầm uất nhất của Đại Việt trong suốt các thế kỉ XI - XV. Phố Hiến, Hội An, Thanh Hà phát triển mạnh vào các thế kỉ sau (đặc biệt thế kỉ XVI-XVIII)."
+            },
+            {
+                id: "15-3", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Các triều đại phong kiến ở Việt Nam đều theo thể chế nào sau đây?",
+                options: ["A. Quân chủ chuyên chế.", "B. Quân chủ lập hiến.", "C. Dân chủ chủ nô.", "D. Dân chủ đại nghị."],
+                correct: 0,
+                explanation: "Nhà nước phong kiến Đại Việt được xây dựng theo thể chế quân chủ chuyên chế trung ương tập quyền, quyền lực tối cao tập trung vào tay nhà vua."
+            },
+            {
+                id: "15-4", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Luật Hồng Đức là bộ luật được ban hành dưới triều đại nào?",
+                options: ["A. Lý.", "B. Trần.", "C. Lê sơ.", "D. Nguyễn."],
+                correct: 2,
+                explanation: "Quốc triều hình luật (thường gọi là Luật Hồng Đức) được ban hành dưới thời vua Lê Thánh Tông (triều Lê sơ), niên hiệu Hồng Đức."
+            },
+            {
+                id: "15-5", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Tư tưởng yêu nước thương dân của người Việt phát triển theo hai xu hướng nào?",
+                options: ["A. Dân tộc và dân chủ.", "B. Bình đẳng và văn minh.", "C. Dân tộc và thân dân.", "D. Dân chủ và bình đẳng."],
+                correct: 2,
+                explanation: "Tư tưởng yêu nước của người Việt thời phong kiến phát triển gắn liền với ý thức độc lập dân tộc (chống ngoại xâm) và tư tưởng thân dân (thương dân, coi dân là gốc của nước)."
+            },
+            {
+                id: "15-6", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Phật giáo trở thành quốc giáo ở Việt Nam dưới thời nào?",
+                options: ["A. Ngô - Đinh - Tiền Lê.", "B. Lý - Trần.", "C. Lê sơ - Lê trung hưng.", "D. Tây Sơn - Nguyễn."],
+                correct: 1,
+                explanation: "Dưới thời Lý - Trần, Phật giáo phát triển cực thịnh, được các nhà vua sùng mộ, các nhà sư được tham gia triều chính và Phật giáo được coi như quốc giáo."
+            },
+            {
+                id: "15-7", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Từ thời Lê sơ, tôn giáo nào sau đây giữ địa vị độc tôn ở nước ta?",
+                options: ["A. Phật giáo.", "B. Đạo giáo.", "C. Nho giáo.", "D. Công giáo."],
+                correct: 2,
+                explanation: "Từ thời Lê sơ, nhà nước quân chủ chuyên chế đạt mức độ hoàn thiện cao, Nho giáo được đề cao và trở thành hệ tư tưởng độc tôn để bảo vệ quyền uy của nhà vua và trật tự phong kiến."
+            },
+            {
+                id: "15-8", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Nền giáo dục, khoa cử của Đại Việt bắt đầu được triển khai từ triều đại nào?",
+                options: ["A. Nhà Lý.", "B. Nhà Trần.", "C. Nhà Lê sơ.", "D. Nhà Nguyễn."],
+                correct: 0,
+                explanation: "Năm 1070 nhà Lý lập Văn Miếu, năm 1075 mở khoa thi đầu tiên (Minh kinh bác học), đánh dấu sự bắt đầu của nền giáo dục, khoa cử phong kiến Đại Việt."
+            },
+            {
+                id: "15-9", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Trên cơ sở chữ Hán, người Việt đã sáng tạo ra loại chữ viết nào sau đây?",
+                options: ["A. Chữ Phạn.", "B. Chữ Nôm.", "C. Chữ La-tinh.", "D. Chữ Quốc ngữ."],
+                correct: 1,
+                explanation: "Chữ Nôm là loại chữ do người Việt sáng tạo ra dựa trên cơ sở các bộ thủ và cách đọc của chữ Hán để ghi âm tiếng Việt, thể hiện tinh thần độc lập, tự chủ về văn hóa."
+            },
+            {
+                id: "15-10", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Văn học Đại Việt trong các thế kỉ X - XV <b>không</b> bao gồm thể loại nào sau đây?",
+                options: ["A. Văn học dân gian.", "B. Văn học chữ Nôm.", "C. Văn học chữ Phạn.", "D. Văn học chữ Hán."],
+                correct: 2,
+                explanation: "Văn học Đại Việt bao gồm văn học dân gian và văn học viết (chữ Hán và chữ Nôm). Chữ Phạn là chữ của Ấn Độ cổ đại, dùng trong kinh Phật nhưng không phải là một thể loại văn học chính thống được sáng tác rộng rãi ở Đại Việt."
+            },
+            {
+                id: "15-11", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Cơ quan chuyên trách chép sử của nhà nước phong kiến thời Nguyễn là",
+                options: ["A. Quốc sử quán.", "B. Nội mệnh phủ.", "C. Hàn lâm viện.", "D. Ngự sử đài."],
+                correct: 0,
+                explanation: "Quốc sử quán là cơ quan biên soạn lịch sử chính thức của triều đình nhà Nguyễn (thành lập năm 1820 dưới thời Minh Mạng)."
+            },
+            {
+                id: "15-12", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Một trong những nhà toán học tiêu biểu của nước ta thời kì phong kiến là",
+                options: ["A. Phan Huy Chú.", "B. Ngô Sĩ Liên.", "C. Lê Văn Hưu.", "D. Lương Thế Vinh."],
+                correct: 3,
+                explanation: "Lương Thế Vinh (Trạng Lường) là nhà toán học tiêu biểu thời Lê sơ, tác giả của cuốn Đại thành toán pháp. Các nhân vật còn lại là các nhà sử học, học giả nổi tiếng."
+            },
+            {
+                id: "15-13", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Kinh đô của Đại Việt dưới thời Lý - Trần là",
+                options: ["A. Hoa Lư.", "B. Tây Đô.", "C. Thăng Long.", "D. Phú Xuân."],
+                correct: 2,
+                explanation: "Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư về Đại La và đổi tên là Thăng Long. Thăng Long tiếp tục là kinh đô dưới triều đại nhà Trần."
+            },
+            {
+                id: "15-14", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Nội dung nào sau đây <b>không</b> phản ánh đúng ý nghĩa của nền văn minh Đại Việt trong lịch sử dân tộc Việt Nam?",
+                options: [
+                    "A. Thể hiện một nền văn hóa rực rỡ, phong phú, toàn diện và độc đáo.",
+                    "B. Chứng tỏ văn hóa ngoại lai hoàn toàn lấn át văn hóa truyền thống.",
+                    "C. Khẳng định bản sắc dân tộc của một quốc gia văn hiến, văn minh.",
+                    "D. Thể hiện sự kết hợp giữa văn hóa bản địa và văn hóa bên ngoài."
+                ],
+                correct: 1,
+                explanation: "Văn minh Đại Việt có sự tiếp thu văn hóa ngoại lai (đặc biệt là từ Trung Hoa, Ấn Độ) nhưng không bị lấn át. Ngược lại, người Việt luôn giữ gìn và phát huy văn hóa truyền thống, Việt hóa các yếu tố ngoại lai."
+            },
+            {
+                id: "15-15", section: "Phần I. Câu trắc nghiệm - Bài 15: Văn minh Đại Việt", type: "mcq",
+                question: "Đâu là ngành kinh tế chính của nền văn minh Đại Việt?",
+                options: ["A. Nông nghiệp.", "B. Thương nghiệp.", "C. Thủ công nghiệp.", "D. Lâm nghiệp."],
+                correct: 0,
+                explanation: "Nền văn minh Đại Việt gắn liền với nền văn minh lúa nước, do đó nông nghiệp là ngành kinh tế chủ đạo và quan trọng nhất."
+            },
+
+            // PHẦN I: BÀI 16
+            {
+                id: "16-1", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Hiện nay ở Việt Nam có bao nhiêu dân tộc?",
+                options: ["A. 50 dân tộc.", "B. 52 dân tộc.", "C. 54 dân tộc.", "D. 56 dân tộc."],
+                correct: 2,
+                explanation: "Cộng đồng quốc gia dân tộc Việt Nam hiện nay bao gồm 54 dân tộc anh em cùng chung sống."
+            },
+            {
+                id: "16-2", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Dân tộc có số lượng đông nhất ở Việt Nam hiện nay là",
+                options: ["A. dân tộc Tày.", "B. dân tộc Thái.", "C. dân tộc Mường.", "D. dân tộc Kinh."],
+                correct: 3,
+                explanation: "Dân tộc Kinh (Việt) chiếm đa số (khoảng hơn 85% dân số cả nước)."
+            },
+            {
+                id: "16-3", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Chọn cụm từ thích hợp điền vào chỗ chấm: '......là một nhóm các ngôn ngữ có cùng nguồn gốc, có những đặc điểm tương đồng về ngữ âm, thanh điệu, cú pháp và vốn từ vị cơ bản'.",
+                options: ["A. Ngữ hệ.", "B. Tiếng nói.", "C. Chữ viết.", "D. Ngôn từ."],
+                correct: 0,
+                explanation: "Đây là khái niệm về 'Ngữ hệ' (hệ ngôn ngữ) dùng để phân loại các ngôn ngữ trên thế giới dựa trên nguồn gốc chung."
+            },
+            {
+                id: "16-4", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Hiện nay, ở Việt Nam có bao nhiêu ngữ hệ?",
+                options: ["A. Ba.", "B. Bốn.", "C. Năm.", "D. Sáu."],
+                correct: 2,
+                explanation: "Ở Việt Nam có 5 ngữ hệ: Nam Á, Thái - Kađai, Hán - Tạng, Nam Đảo và H'Mông - Dao."
+            },
+            {
+                id: "16-5", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Tiếng Việt thuộc ngữ hệ nào sau đây?",
+                options: ["A. Ngữ hệ H’Mông - Dao.", "B. Ngữ hệ Nam Á.", "C. Ngữ hệ Hán - Tạng.", "D. Ngữ hệ Thái - Ka-đai."],
+                correct: 1,
+                explanation: "Tiếng Việt (cùng với tiếng Mường, Khơ-me...) thuộc ngữ hệ Nam Á, nhóm ngôn ngữ Việt - Mường."
+            },
+            {
+                id: "16-6", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Hiện nay ở Việt Nam có bao nhiêu nhóm ngôn ngữ?",
+                options: ["A. Năm.", "B. Sáu.", "C. Bảy.", "D. Tám."],
+                correct: 3,
+                explanation: "Từ 5 ngữ hệ, các ngôn ngữ ở Việt Nam được chia thành 8 nhóm ngôn ngữ (Việt - Mường, Tày - Thái, Môn - Khmer, H'Mông - Dao, Kađai, Nam Đảo, Hán, Tạng Miến)."
+            },
+            {
+                id: "16-7", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Nhóm ngôn ngữ Việt - Mường thuộc ngữ hệ nào sau đây?",
+                options: ["A. Nam Á.", "B. Nam Đảo.", "C. Thái - Ka-đai.", "D. Hán - Tạng."],
+                correct: 0,
+                explanation: "Nhóm ngôn ngữ Việt - Mường là nhóm ngôn ngữ lớn nhất trong ngữ hệ Nam Á ở Việt Nam."
+            },
+            {
+                id: "16-8", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Ngôn ngữ chính thức của nhà nước Việt Nam hiện nay là",
+                options: ["A. tiếng Thái.", "B. tiếng Môn.", "C. tiếng Hán.", "D. tiếng Việt."],
+                correct: 3,
+                explanation: "Hiến pháp quy định ngôn ngữ quốc gia (ngôn ngữ chính thức) của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam là tiếng Việt."
+            },
+            {
+                id: "16-9", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Một trong những đặc điểm cư trú của các dân tộc ở Việt Nam là",
+                options: [
+                    "A. vừa tập trung vừa xen kẽ.",
+                    "B. chỉ sinh sống ở đồng bằng.",
+                    "C. chỉ sinh sống ở miền núi.",
+                    "D. chủ yếu sinh sống ở hải đảo."
+                ],
+                correct: 0,
+                explanation: "Các dân tộc ở Việt Nam cư trú đan xen với nhau trên mọi vùng miền, không có dân tộc nào cư trú tách biệt hoàn toàn, mặc dù có những địa bàn cư trú tập trung truyền thống."
+            },
+            {
+                id: "16-10", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Nội dung nào sau đây phản ánh đúng hoạt động sản xuất của hầu hết các dân tộc ở Việt Nam?",
+                options: [
+                    "A. Thương nghiệp đường biển là ngành kinh tế chính.",
+                    "B. Nông nghiệp có vai trò bổ trợ cho thủ công nghiệp.",
+                    "C. Kết hợp trồng trọt với chăn nuôi gia súc, gia cầm.",
+                    "D. Chăn nuôi gia súc, gia cầm là ngành kinh tế chủ đạo."
+                ],
+                correct: 2,
+                explanation: "Nông nghiệp (trồng trọt) là chủ đạo, kết hợp mật thiết với chăn nuôi để phục vụ sức kéo và thực phẩm là đặc điểm chung của kinh tế truyền thống các dân tộc."
+            },
+            {
+                id: "16-11", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Lương thực chính của các dân tộc ở Việt Nam là",
+                options: ["A. thịt, cá.", "B. rau, củ.", "C. cá, rau.", "D. lúa, ngô."],
+                correct: 3,
+                explanation: "Do điều kiện tự nhiên và truyền thống nông nghiệp, lúa (lúa nước, lúa nương) và các loại hoa màu như ngô, khoai, sắn là lương thực chính."
+            },
+            {
+                id: "16-12", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Nhận định nào sau đây là <b>không</b> đúng về trang phục của các dân tộc ở Việt Nam?",
+                options: [
+                    "A. Chủ yếu vay mượn từ bên ngoài.",
+                    "B. Phong phú về hoa văn trang trí.",
+                    "C. Đa dạng về kiểu dáng và màu sắc.",
+                    "D. Thể hiện tập quán của mỗi dân tộc."
+                ],
+                correct: 0,
+                explanation: "Trang phục truyền thống của các dân tộc do chính họ sáng tạo ra từ chất liệu tự nhiên, mang đậm bản sắc văn hóa riêng biệt, không phải 'chủ yếu vay mượn'."
+            },
+            {
+                id: "16-14", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Tín ngưỡng nào sau đây <b>không</b> phải là tín ngưỡng dân gian của các dân tộc ở Việt Nam?",
+                options: ["A. Thờ thánh Ala.", "B. Thờ cúng tổ tiên.", "C. Thờ anh hùng dân tộc.", "D. Thờ cúng Trời, đất."],
+                correct: 0,
+                explanation: "Thờ thánh Ala (Allah) thuộc tôn giáo Hồi giáo (được một bộ phận người Chăm theo), không phải là tín ngưỡng dân gian bản địa chung của các dân tộc Việt Nam."
+            },
+            {
+                id: "16-15", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Nội dung nào sau đây <b>không</b> phản ánh đúng vai trò của lễ hội đối với đời sống văn hóa tinh thần của các dân tộc Việt Nam?",
+                options: [
+                    "A. Là dịp bày tỏ lòng biết ơn sự che chở, phù hộ của thần linh, tổ tiên.",
+                    "B. Là cơ sở vật chất tạo nên sự phát triển kinh tế - văn hóa - xã hội.",
+                    "C. Góp phần giữ gìn và truyền thừa bản sắc văn hóa qua các thế hệ.",
+                    "D. Là dịp các thành viên gặp gỡ, giao lưu và thắt chặt tình đoàn kết."
+                ],
+                correct: 1,
+                explanation: "Lễ hội thuộc phạm trù văn hóa tinh thần, không phải là 'cơ sở vật chất'."
+            },
+            {
+                id: "16-16", section: "Phần I. Câu trắc nghiệm - Bài 16: Các dân tộc trên đất nước Việt Nam", type: "mcq",
+                question: "Hiện nay có bao nhiêu dân tộc trên đất nước Việt Nam có chữ viết riêng?",
+                options: ["A. 24.", "B. 25.", "C. 26.", "D. 27."],
+                correct: 0,
+                explanation: "Theo sách giáo khoa Lịch sử 10, ở Việt Nam hiện có 24 dân tộc có chữ viết riêng (như Thái, Tày, Nùng, Mông, Chăm, Khmer...)."
+            },
+
+            // PHẦN I: BÀI 17
+            {
+                id: "17-1", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Một trong những cơ sở dẫn tới sự hình thành khối đại đoàn kết dân tộc ở Việt Nam là",
+                options: [
+                    "A. yêu cầu thống nhất lãnh thổ quốc gia.",
+                    "B. yêu cầu đấu tranh chống ngoại xâm.",
+                    "C. tham vọng bành trướng lãnh thổ.",
+                    "D. nhu cầu buôn bán với bên ngoài."
+                ],
+                correct: 1,
+                explanation: "Do vị trí địa lý luôn bị các thế lực ngoại bang dòm ngó, yêu cầu cùng nhau đoàn kết chống ngoại xâm là cơ sở quan trọng nhất gắn kết các dân tộc trên đất nước Việt Nam."
+            },
+            {
+                id: "17-2", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Khối đại đoàn kết dân tộc có vai trò như thế nào đối với công cuộc đấu tranh chống ngoại xâm trong lịch sử Việt Nam?",
+                options: [
+                    "A. Không đóng góp nhiều cho sự nghiệp chống ngoại xâm.",
+                    "B. Là nhân tố quan trọng, quyết định đến sự thắng lợi.",
+                    "C. Là nhân tố thứ yếu, góp phần dẫn đến sự thành công.",
+                    "D. Nhân tố duy nhất quyết định đến sự thành công."
+                ],
+                correct: 1,
+                explanation: "Sức mạnh đoàn kết toàn dân là nguồn sức mạnh vô địch, là nhân tố quyết định mọi thắng lợi trong lịch sử giữ nước."
+            },
+            {
+                id: "17-3", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Nội dung nào sau đây là một trong những biểu hiện về tinh thần đoàn kết của cộng đồng các dân tộc Việt Nam trong lịch sử?",
+                options: [
+                    "A. Chung vai sát cánh trong đấu tranh chống ngoại xâm.",
+                    "B. Tiến hành bành trướng mở rộng lãnh thổ đất nước.",
+                    "C. Xây dựng nền văn hóa mang bản sắc của từng dân tộc.",
+                    "D. Phát triển nền kinh tế đặc trưng của từng dân tộc."
+                ],
+                correct: 0,
+                explanation: "Việc các dân tộc cùng nhau kề vai sát cánh chống giặc là biểu hiện rõ nét nhất của tinh thần đoàn kết (ví dụ: hội thề Lũng Nhai, các phong trào Cần Vương, kháng chiến chống Pháp, Mỹ...)."
+            },
+            {
+                id: "17-4", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Nội dung nào sau đây phản ánh đúng vai trò của khối đại đoàn kết dân tộc trong sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay?",
+                options: [
+                    "A. Là nguồn sức mạnh để bảo vệ độc lập, chủ quyền của đất nước.",
+                    "B. Là nền tảng để tiến hành liên minh với các dân tộc láng giềng.",
+                    "C. Là cơ sở để xóa bỏ mọi mâu thuẫn trong xã hội Việt Nam.",
+                    "D. Là cơ sở để mở rộng giao lưu và tiếp thu văn hóa bên ngoài."
+                ],
+                correct: 0,
+                explanation: "Trong bối cảnh hiện nay, khối đại đoàn kết tiếp tục là cội nguồn sức mạnh để xây dựng đất nước giàu mạnh và bảo vệ vững chắc độc lập, chủ quyền, toàn vẹn lãnh thổ."
+            },
+            {
+                id: "17-5", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Một trong những vai trò của khối đại đoàn kết dân tộc trong sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay là",
+                options: [
+                    "A. tạo nên sự phong phú về văn hóa giữa các vùng miền đất nước.",
+                    "B. tạo môi trường hòa bình, ổn định để phát triển kinh tế, văn hóa.",
+                    "C. thống nhất đường lối lãnh đạo của Đảng và Nhà nước Việt Nam.",
+                    "D. tạo điều kiện mở rộng quan hệ với các quốc gia trên thế giới."
+                ],
+                correct: 1,
+                explanation: "Đoàn kết dân tộc giúp triệt tiêu các mầm mống xung đột, chia rẽ, từ đó giữ vững an ninh chính trị, tạo môi trường hòa bình ổn định phát triển."
+            },
+            {
+                id: "17-6", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Tổ chức nào sau đây có vai trò to lớn trong việc củng cố, mở rộng và phát huy khối đại đoàn kết dân tộc ở Việt Nam hiện nay?",
+                options: [
+                    "A. Đảng Lao động Việt Nam.",
+                    "B. Hội Văn hóa cứu quốc.",
+                    "C. Mặt trận Tổ quốc Việt Nam.",
+                    "D. Hội Phản đế đồng minh."
+                ],
+                correct: 2,
+                explanation: "Mặt trận Tổ quốc Việt Nam là tổ chức liên minh chính trị, liên hiệp tự nguyện của tổ chức chính trị, các tổ chức chính trị - xã hội, tổ chức xã hội và các cá nhân tiêu biểu trong các giai cấp, tầng lớp xã hội, dân tộc, tôn giáo."
+            },
+            {
+                id: "17-7", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Các nguyên tắc cơ bản trong đường lối về chính sách dân tộc của Đảng và Nhà nước Việt Nam là",
+                options: [
+                    "A. bình đẳng, đoàn kết, tôn trọng và giúp đỡ lẫn nhau.",
+                    "B. bình đẳng, chủ quyền, thống nhất trong đa dạng.",
+                    "C. đoàn kết, tôn trọng, thống nhất trong đa dạng.",
+                    "D. đoàn kết, dân chủ, tôn trọng và giúp đỡ lẫn nhau"
+                ],
+                correct: 0,
+                explanation: "Nguyên tắc cốt lõi trong chính sách dân tộc của Đảng ta được hiến định là: 'Các dân tộc bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển'."
+            },
+            {
+                id: "17-8", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Một trong những nội dung của nguyên tắc bình đẳng giữa các dân tộc của Đảng và Nhà nước Việt Nam là",
+                options: [
+                    "A. các dân tộc tôn trọng và giúp đỡ nhau về mọi mặt.",
+                    "B. phát huy truyền thống đoàn kết trong lịch sử.",
+                    "C. các dân tộc Việt Nam đều có quyền ngang nhau.",
+                    "D. các dân tộc cùng nâng cao đời sống vật chất - tinh thần."
+                ],
+                correct: 2,
+                explanation: "Bình đẳng nghĩa là không phân biệt dân tộc đa số hay thiểu số, trình độ cao hay thấp, tất cả các dân tộc đều có quyền và nghĩa vụ ngang nhau trước pháp luật."
+            },
+            {
+                id: "17-9", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Một trong những nội dung của nguyên tắc đoàn kết giữa các dân tộc của Đảng và Nhà nước Việt Nam là",
+                options: [
+                    "A. các dân tộc tôn trọng nhau, giúp nhau cùng phát triển về mọi mặt.",
+                    "B. các dân tộc đều bình đẳng trên mọi lĩnh vực của đời sống xã hội.",
+                    "C. các dân tộc phát triển sẽ giúp đỡ cho các dân tộc còn khó khăn.",
+                    "D. phát huy truyền thống đoàn kết trong lịch sử dựng nước và giữ nước."
+                ],
+                correct: 0,
+                explanation: "Đoàn kết thể hiện ở sự tôn trọng, tương trợ, giúp đỡ lẫn nhau giữa các dân tộc cùng chung sống."
+            },
+            {
+                id: "17-10", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Một trong những nội dung của nguyên tắc tôn trọng và giúp nhau cùng phát triển giữa các dân tộc của Đảng và Nhà nước Việt Nam là",
+                options: [
+                    "A. các dân tộc vun đắp, củng cố khối đại đoàn kết dân tộc.",
+                    "B. các dân tộc phát triển giúp đỡ các dân tộc còn khó khăn.",
+                    "C. phát huy truyền thống đoàn kết dân tộc trong lịch sử.",
+                    "D. các dân tộc đều bình đẳng trên mọi lĩnh vực đời sống."
+                ],
+                correct: 1,
+                explanation: "Nguyên tắc giúp nhau cùng phát triển mang ý nghĩa san sẻ, những vùng dân tộc có điều kiện kinh tế xã hội phát triển hơn có trách nhiệm hỗ trợ các vùng dân tộc còn khó khăn."
+            },
+            {
+                id: "17-11", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Trong chính sách dân tộc về kinh tế, Đảng và Nhà nước Việt Nam có chủ trương nào sau đây?",
+                options: [
+                    "A. Xây dựng cơ chế quản lí kinh tế thị trường năng động, linh hoạt.",
+                    "B. Phát triển nền kinh tế nhiều ngành, quy mô, trình độ công nghệ.",
+                    "C. Ưu tiên đầu tư phát triển kinh tế các vùng dân tộc và miền núi.",
+                    "D. Phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa."
+                ],
+                correct: 2,
+                explanation: "Vùng dân tộc và miền núi thường có xuất phát điểm thấp, khó khăn về hạ tầng, nên chủ trương ưu tiên đầu tư để thu hẹp khoảng cách phát triển là một nội dung quan trọng trong chính sách dân tộc."
+            },
+            {
+                id: "17-12", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Một trong những chính sách dân tộc trên lĩnh vực văn hóa - xã hội của Nhà nước Việt Nam là",
+                options: [
+                    "A. tôn vinh những giá trị văn hóa truyền thống.",
+                    "B. phổ cập giáo dục cho các dân tộc thiểu số.",
+                    "C. mở rộng giao lưu văn hóa với bên ngoài.",
+                    "D. xây dựng nền văn hóa hiện đại, cởi mở."
+                ],
+                correct: 0,
+                explanation: "Bảo tồn, phát huy và tôn vinh các giá trị văn hóa truyền thống tốt đẹp của mọi dân tộc là nền tảng để xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc."
+            },
+            {
+                id: "17-13", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Nội dung nào sau đây <b>không</b> phải là chính sách dân tộc của Đảng và Nhà nước Việt Nam hiện nay?",
+                options: [
+                    "A. Mở rộng quan hệ đối ngoại với các quốc gia, khu vực.",
+                    "B. Hỗ trợ đồng bào dân tộc thiểu số phát triển sản xuất.",
+                    "C. Ưu tiên đầu tư phát triển kinh tế các vùng miền núi.",
+                    "D. Đào tạo cán bộ và đội ngũ trí thức dân tộc thiểu số."
+                ],
+                correct: 0,
+                explanation: "Mở rộng quan hệ đối ngoại là chính sách Ngoại giao chung của quốc gia, không thuộc nội hàm cụ thể của 'Chính sách Dân tộc' nội bộ."
+            },
+            {
+                id: "17-14", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Chính sách dân tộc của Đảng và Nhà nước đem lại ý nghĩa nào sau đây đối với việc củng cố và tăng cường khối đại đoàn kết dân tộc Việt Nam?",
+                options: [
+                    "A. Góp phần nâng cao vị thế quốc tế của Việt Nam.",
+                    "B. Tạo nên sự đa dạng về văn hóa giữa các dân tộc.",
+                    "C. Góp phần nâng cao đời sống của đồng bào các dân tộc.",
+                    "D. Thúc đẩy kinh tế quốc gia phát triển nhanh và bền vững."
+                ],
+                correct: 2,
+                explanation: "Nâng cao đời sống vật chất và tinh thần của đồng bào là ý nghĩa thiết thực nhất, làm cho đồng bào tin tưởng vào Đảng, Nhà nước, từ đó khối đại đoàn kết được củng cố vững chắc."
+            },
+            {
+                id: "17-15", section: "Phần I. Câu trắc nghiệm - Bài 17: Khối đại đoàn kết dân tộc", type: "mcq",
+                question: "Nội dung nào sau đây <b>không</b> phản ánh đúng cơ sở dẫn tới sự hình thành khối đại đoàn kết dân tộc ở Việt Nam?",
+                options: [
+                    "A. Nhu cầu thủy lợi và trị thủy, phát triển nông nghiệp.",
+                    "B. Chính sách xây dựng khối đoàn kết dân tộc của nhà nước.",
+                    "C. Yêu cầu đấu tranh chống các cuộc xâm lược của ngoại bang.",
+                    "D. Yêu cầu mở rộng lãnh thổ xuống phía Nam của nhà nước."
+                ],
+                correct: 3,
+                explanation: "Đoàn kết hình thành chủ yếu do nhu cầu sinh tồn (trị thủy làm nông) và tự vệ (chống giặc ngoại xâm). Yêu cầu mở rộng lãnh thổ không phải là cội nguồn tự nhiên hình thành khối đoàn kết các dân tộc thuở ban đầu."
+            },
+
+            // PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI
+            {
+                id: "TF-1", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 1: Đọc đoạn tư liệu sau đây:</b><br/>“Việt Nam là quốc gia có nhiều thành phần dân tộc, các dân tộc ở Việt Nam có quá trình chung sống lâu dài, đồng cam cộng khổ trong công cuộc xây dựng và bảo vệ đất nước. Là công dân của một quốc gia có thành phần dân tộc đa dạng, mỗi học sinh rất cần hiểu biết đầy đủ về cộng đồng dân tộc, nhất là ngữ hệ, đời sống vật chất và tinh thần của dân tộc anh em.”<br/><i>(Sách giáo khoa Lịch sử 10, bộ Chân trời sáng tạo, trang 92)</i>",
+                statements: [
+                    { text: "a) Việt Nam là quốc gia có nhiều thành phần dân tộc cùng sinh sống lâu dài.", correct: true, exp: "Đúng với thông tin 'Việt Nam là quốc gia có nhiều thành phần dân tộc... quá trình chung sống lâu dài' trong tư liệu." },
+                    { text: "b) Các dân ở Việt Nam đều tham gia quá trình xây dựng và bảo vệ tổ quốc.", correct: true, exp: "Đúng với thông tin 'đồng cam cộng khổ trong công cuộc xây dựng và bảo vệ đất nước' trong tư liệu." },
+                    { text: "c) Là học sinh, cần hiểu biết và sử dụng thành thạo ngôn ngữ của các dân tộc.", correct: false, exp: "Sai. Tư liệu chỉ yêu cầu 'cần hiểu biết đầy đủ về cộng đồng dân tộc, nhất là ngữ hệ...', không yêu cầu phải 'sử dụng thành thạo' ngôn ngữ của tất cả các dân tộc." },
+                    { text: "d) Thành phần dân tộc ở Việt Nam đa dạng và phức tạp hơn các nước ở khu vực.", correct: false, exp: "Sai. Tư liệu không có thông tin so sánh sự phức tạp với các nước trong khu vực." }
+                ]
+            },
+            {
+                id: "TF-2", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 2: Đọc đoạn tư liệu sau đây:</b><br/>“Năm 2025, không gian văn hóa Cồng chiêng Tây Nguyên được UNESCO ghi danh là Kiệt tác truyền khẩu và di sản văn hóa phi vật thể của nhân loại. Năm 2019, UNESCO ghi danh di sản văn hóa phi vật thể đại diện của nhân loại đối với Thực hành hát Then của người Tày, Nùng, Thái.”<br/><i>(Sách giáo khoa Lịch sử 10, bộ Chân trời sáng tạo, trang 100)</i>",
+                statements: [
+                    { text: "a) Cồng chiêng Tây Nguyên là di sản văn hóa của một số dân tộc ở vùng Tây Nguyên.", correct: true, exp: "Đúng. Cồng chiêng là nét văn hóa đặc trưng của các dân tộc thiểu số khu vực Tây Nguyên." },
+                    { text: "b) Không gian văn hóa Cồng chiêng Tây Nguyên đã được UNESCO ghi danh.", correct: true, exp: "Đúng với thông tin trong tư liệu." },
+                    { text: "c) Các dân tộc thiểu số khác đều có di sản văn hóa được tổ chức UNESCO ghi danh.", correct: false, exp: "Sai. Không phải 'tất cả' các dân tộc thiểu số khác đều có di sản được UNESCO ghi danh." },
+                    { text: "d) Các dân tộc thiểu số ở Việt Nam có đời sống vật chất và tinh thần hết sức phong phú.", correct: true, exp: "Đúng. Việc có nhiều di sản được quốc tế công nhận phản ánh đời sống tinh thần và văn hóa vô cùng phong phú của các dân tộc." }
+                ]
+            },
+            {
+                id: "TF-3", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 3: Đọc đoạn tư liệu sau đây:</b><br/>Tư liệu 1: “ Ẩm thực truyền thống của người kinh gắn với đời sống kinh tế nông nghiệp. Bữa ăn truyền thống của họ gồm các món chính là cơm, canh, rau, cá,… Các món dưa muối, cà muối, nước mắm, các loại mắm... Vào các dịp lễ, tết, họ chế biến nhiều món ăn cầu kì, tinh tế.”<br/>Tư liệu 2: “ Ẩm thực của các cộng đồng dân tộc thiểu số ở Việt Nam lại thiên về các món nướng, đồ hấp từ gạo nếp và ngô trong bữa ăn hằng ngày. Họ biết chế các thức uống đặc trưng mang đậm dấu ấn văn hóa vùng như rượu cần, rượu ngô dùng trong các buổi sinh hoạt cộng đông.”",
+                statements: [
+                    { text: "a) Văn hóa ẩm thực của các dân tộc ở Việt Nam rất phong phú, đa dạng.", correct: true, exp: "Đúng. Tư liệu cho thấy sự khác biệt và phong phú giữa người Kinh (cơm, canh, mắm) và dân tộc thiểu số (nướng, hấp nếp, rượu ngô)." },
+                    { text: "b) Ẩm thực của các dân tộc gắn với nét đặc trưng trong sinh hoạt văn hóa.", correct: true, exp: "Đúng. Tư liệu nêu rõ ẩm thực gắn với 'đời sống kinh tế nông nghiệp' hay 'buổi sinh hoạt cộng đồng'." },
+                    { text: "c) Ẩm thực của các dân tộc ở Việt Nam rất cầu kì, tinh tế, có giá trị cao.", correct: false, exp: "Sai. Chỉ ẩm thực của người Kinh vào 'dịp lễ, tết' mới được miêu tả là 'cầu kì, tinh tế'. Ẩm thực dân tộc thiểu số hàng ngày thiên về nướng, hấp khá mộc mạc." },
+                    { text: "d) Nét đặc sắc trong văn hóa ẩm thực của các dân tộc thiểu số là bia, rượu.", correct: false, exp: "Sai. Tư liệu nói thức uống đặc trưng là 'rượu cần, rượu ngô', không nhắc đến 'bia'." }
+                ]
+            },
+            {
+                id: "TF-4", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 4: Đọc đoạn tư liệu sau đây:</b><br/>“Đồng bào Kinh hay Thổ, Mường hay Mán... đều là con cháu Việt Nam, đều là anh em ruột thịt. Chúng ta sống chết có nhau, sướng khổ cũng nhau... Giang sơn và Chính phủ là giang sơn và Chính phủ chung của chúng ta. Vậy nên tất cả dân tộc chúng ta phải đoàn kết chặt chẽ... Chúng ta quyết góp chung lực lượng lại để giữ vững quyền tự do, độc lập của chúng ta.”",
+                statements: [
+                    { text: "a) Tư liệu đề cập đến quan điểm về vấn đề đoàn kết các dân tộc trên đất nước Việt Nam.", correct: true, exp: "Đúng. Đoạn tư liệu kêu gọi 'tất cả dân tộc chúng ta phải đoàn kết chặt chẽ'." },
+                    { text: "b) Quan điểm về vấn đề đoàn kết dân tộc trong tư liệu trên là của Chủ tịch Hồ Chí Minh.", correct: true, exp: "Đúng. Đây là đoạn trích trong Thư gửi Đại hội các dân tộc thiểu số miền Nam tại Pleiku (19/4/1946) của Chủ tịch Hồ Chí Minh." },
+                    { text: "c) Nhà nước Việt Nam hiện nay có nhiều chính sách để xây dựng khối đoàn kết dân tộc.", correct: true, exp: "Đúng với chủ trương, đường lối hiện tại của Nhà nước nhằm cụ thể hóa tư tưởng đoàn kết." },
+                    { text: "d) Để phát huy khối đoàn kết dân tộc, cần đảm bảo vai trò lãnh đạo của dân tộc trung tâm.", correct: false, exp: "Sai. Chính sách dân tộc của Việt Nam nhấn mạnh sự 'bình đẳng, tôn trọng', không có khái niệm 'dân tộc trung tâm' lãnh đạo các dân tộc khác." }
+                ]
+            },
+            {
+                id: "TF-5", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 5: Đọc đoạn tư liệu sau đây:</b><br/>“Một trong những đặc điểm cư trú của các dân tộc ở Việt Nam là vừa tập trung vừa xen kẽ, trong đó tình trạng cư trú xen kẽ khá phổ biến. Nơi cư trú tập trung là địa bàn các dân tộc đã sinh sống từ lâu đời, ở đó đồng bào quần tụ thành các đơn vị cư trú được gọi là bản, làng (các dân tộc miền núi phía bắc), buôn, làng (các dân tộc ở Trường Sơn – Tây Nguyên và Nam Trung Bộ), phum, sóc (dân tộc Khmer ở Nam Bộ.)”",
+                statements: [
+                    { text: "a) Các dân tộc ở Việt Nam có đặc điểm cư trú là vừa tập trung vừa xen kẽ.", correct: true, exp: "Đúng với câu đầu tiên của tư liệu." },
+                    { text: "b) Cư trú xen kẽ nghĩa là ở một địa phương có tất cả dân tộc cùng sinh sống.", correct: false, exp: "Sai. Cư trú xen kẽ nghĩa là nhiều dân tộc đan xen nhau, không có nghĩa là 1 địa phương phải có đủ 'tất cả' 54 dân tộc." },
+                    { text: "c) Các dân tộc đều có những địa bàn cư trú lâu đời, tạo thành cộng đồng.", correct: true, exp: "Đúng. Tư liệu nhắc đến 'địa bàn các dân tộc đã sinh sống từ lâu đời... quần tụ thành đơn vị cư trú'." },
+                    { text: "d) Ở các đơn vị cư trú tập trung, mỗi dân tộc lại có những tên gọi khác nhau.", correct: true, exp: "Đúng. Ví dụ: bản, buôn, phum, sóc tùy theo vùng và dân tộc." }
+                ]
+            },
+            {
+                id: "TF-6", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 6: Đọc đoạn tư liệu sau đây:</b><br/>“Ruộng bậc thang Mù Cang Chải (Yên Bái) là một phương thức canh tác độc đáo của người Mông trên địa hình đồi núi. Ruộng bậc thang thay đổi theo từng mùa, nhưng đẹp nhất là mùa lúa chín... Năm 2019, danh thắng ruộng bậc thang Mù Cang Chải đã được xếp hạng di tích quốc gia đặc biệt.”",
+                statements: [
+                    { text: "a) Ruộng bậc thang Mù Cang Chải nói về hoạt động kinh tế thủ công nghiệp.", correct: false, exp: "Sai. Đây là hoạt động kinh tế nông nghiệp (phương thức canh tác trồng lúa)." },
+                    { text: "b) Ruộng bậc thang thay đổi theo từng mùa, nhưng đẹp nhất là mùa lúa chín.", correct: true, exp: "Đúng với thông tin trong tư liệu." },
+                    { text: "c) Ruộng bậc thang là phương thức canh tác độc đáo của người Mông, thu hút đông đảo khách du lịch.", correct: true, exp: "Đúng với thông tin trong tư liệu." },
+                    { text: "d) Cả người Kinh và các dân tộc ở Việt Nam đều có hoạt động canh tác cây lúa và các loại cây lương thực khác.", correct: true, exp: "Đúng. Trồng lúa (lúa nước ở đồng bằng, lúa nương/ruộng bậc thang ở miền núi) là hoạt động nông nghiệp phổ biến của hầu hết các dân tộc VN." }
+                ]
+            },
+            {
+                id: "TF-7", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 7: Đọc đoạn tư liệu sau đây:</b><br/>Tư liệu 1: “ Người kinh thường sống trong những ngôi nhà ba gian, năm gian truyền thống được xây dựng trên nền đất bằng... Trước nhà là khoảng sân rộng và bao quanh... là vườn cây, ao cá.”<br/>Tư liệu 2: “ Các cộng đồng dân tộc thiểu số... sống trong những nếp nhà sàn, nhà trình tường... Một số cộng đồng dân tộc vẫn giữ được ngôi nhà chung làm nơi sinh hoạt cho cả cộng đồng như nhà rông của người Ba Na, nhà dài của người Ê Đê...”",
+                statements: [
+                    { text: "a) Mỗi dân tộc ở Việt Nam có những cách xây dựng nhà cửa khác nhau.", correct: true, exp: "Đúng. Tư liệu cho thấy sự khác biệt (nhà trệt, nhà sàn, nhà trình tường...)." },
+                    { text: "b) Người Kinh thường ở nhà xây dựng trên đất bằng, có các công trình phụ.", correct: true, exp: "Đúng với thông tin ở Tư liệu 1." },
+                    { text: "c) Các dân tộc thiểu số ở nhà sàn, là nơi sinh sống chung của cả cộng đồng.", correct: false, exp: "Sai. Chỉ 'một số' dân tộc có nhà sinh hoạt chung (nhà Rông, nhà Dài), không phải 'tất cả' nhà sàn của các dân tộc thiểu số đều là sinh sống chung cả cộng đồng (họ có nhà riêng)." },
+                    { text: "d) Nhà ở phản ánh nét đặc sắc trong văn hóa cộng đồng của một số dân tộc.", correct: true, exp: "Đúng. Ví dụ nhà Rông, nhà Dài là biểu tượng văn hóa cộng đồng rất đặc sắc." }
+                ]
+            },
+            {
+                id: "TF-8", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 8: Đọc đoạn tư liệu sau đây:</b><br/>“Nhờ sức mạnh đoàn kết tranh đấu chung của tất cả các dân tộc, nước Việt Nam ngày nay được độc lập, các dân tộc thiểu số được bình đẳng cùng dân tộc Việt Nam, tất cả đều như anh chị em trong một nhà... Trước kia các dân tộc để giành độc lập phải đoàn kết, bây giờ để giữ lấy nền độc lập càng cần đoàn kết hơn nữa...”",
+                statements: [
+                    { text: "a) Tư liệu trên khẳng định quyền bình đẳng và đoàn kết của các dân tộc Việt Nam.", correct: true, exp: "Đúng. Tư liệu nhấn mạnh 'các dân tộc thiểu số được bình đẳng', 'như anh chị em một nhà'." },
+                    { text: "b) Quan điểm về vấn đề dân tộc trong đoạn trích trên là của Chủ tịch Hồ Chí Minh.", correct: true, exp: "Đúng. Đây là tư tưởng Hồ Chí Minh về đại đoàn kết dân tộc." },
+                    { text: "c) Các dân tộc ở Việt Nam hiện nay không còn tiếng nói riêng, tất cả đều thống nhất.", correct: false, exp: "Sai. Tư liệu nói 'không còn phân chia nòi giống, tiếng nói' theo nghĩa là xóa bỏ sự kỳ thị, phân biệt đối xử, chứ không phải là xóa bỏ tiếng nói riêng (hiện nay các dân tộc vẫn giữ tiếng nói riêng)." },
+                    { text: "d) Để giữ vững nền độc lập dân tộc, cần tăng cường khối đại đoàn kết toàn dân tộc.", correct: true, exp: "Đúng. 'bây giờ để giữ lấy nền độc lập càng cần đoàn kết hơn nữa'." }
+                ]
+            },
+            {
+                id: "TF-9", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 9: Đọc đoạn tư liệu sau đây:</b><br/>“Khăn piêu là đặc trưng y phục của phụ nữ Thái, được dùng ở khắp mọi nơi, mọi lúc, là khăn nhưng lại thay cho cả nón... Ngoài chức năng đội đầu, khăn piêu còn dùng làm vật tin khi trai gái đính ước, dùng làm quà biếu khi cô dâu về nhà chồng và dùng làm vật dâng cúng tổ tiên.”",
+                statements: [
+                    { text: "a) Khăn piêu là đặc trưng y phục của phụ nữ Thái, được dùng ở khắp mọi nơi, mọi lúc.", correct: true, exp: "Đúng với câu đầu tiên trong tư liệu." },
+                    { text: "b) Khăn piêu là đặc trưng y phục của phụ nữ tất cả cộng đồng các dân tộc Việt Nam.", correct: false, exp: "Sai. Tư liệu nói rõ đây là đặc trưng của 'phụ nữ Thái'." },
+                    { text: "c) Khăn piêu có công dụng là dùng để quạt mát vào mùa hè của phụ nữ Thái.", correct: false, exp: "Sai. Tư liệu không hề nhắc đến chức năng 'quạt mát'." },
+                    { text: "d) Khăn piêu là vật không thể thiếu trong đời sống tâm linh của đồng bào Thái.", correct: true, exp: "Đúng, vì nó được dùng làm 'vật dâng cúng tổ tiên'." }
+                ]
+            },
+            {
+                id: "TF-10", section: "Phần II. Trắc nghiệm Đúng/Sai", type: "tf",
+                context: "<b>Câu 10: Đọc đoạn tư liệu sau đây:</b><br/>“Trên cơ sở tiếp thu chữ Hán của người Trung Quốc, người Việt đã sáng tạo ra chữ Nôm để ghi lại tiếng nói của dân tộc. Đến thế kỉ XVII, chữ Quốc ngữ ra đời từ sự cải biến bảng chữ cái La-tinh để ghi âm tiếng Việt và phát triển trở thành chữ viết chính thức của Việt Nam.”",
+                statements: [
+                    { text: "a) Chữ Nôm xuất hiện trước chữ Hán, là chữ viết do người Việt sáng tạo ra.", correct: false, exp: "Sai. Chữ Nôm ra đời 'trên cơ sở tiếp thu chữ Hán', nên chữ Hán phải có trước chữ Nôm." },
+                    { text: "b) Chữ viết chính thức của người Việt hiện nay đã được ra đời từ thế kỉ XVII.", correct: true, exp: "Đúng. Chữ Quốc ngữ (chữ viết chính thức hiện nay) ra đời từ thế kỉ XVII." },
+                    { text: "c) Chữ Nôm ra đời đáp ứng được phần nào nhu cầu phát triển của nền văn hóa dân tộc.", correct: true, exp: "Đúng. Việc tạo ra chữ Nôm thể hiện ý thức tự chủ văn hóa, dùng để ghi âm tiếng Việt và sáng tác văn học." },
+                    { text: "d) Chữ Nôm và chữ Quốc ngữ được sáng tạo ra đều trên cơ sở tiếp thu thành tựu về chữ viết của các nền văn minh bên ngoài.", correct: true, exp: "Đúng. Chữ Nôm tiếp thu từ chữ Hán, chữ Quốc ngữ tiếp thu từ chữ cái La-tinh." }
+                ]
+            }
+        ];
+
+        // --- APP STATE ---
+        let currentIndex = 0;
+        let userAnswers = {}; // { "15-1": 2, "TF-1-0": true, "TF-1-1": false }
+        let isSubmitted = false;
+
+        // --- DOM ELEMENTS ---
+        const uiName = document.getElementById('student-name');
+        const uiClass = document.getElementById('student-class');
+        const uiQuestionContent = document.getElementById('question-content');
+        const uiSectionTitle = document.getElementById('section-title');
+        const uiCounter = document.getElementById('question-counter');
+        const uiGrid = document.getElementById('question-grid');
+        const uiBtnPrev = document.getElementById('btn-prev');
+        const uiBtnNext = document.getElementById('btn-next');
+        const uiBtnSubmit = document.getElementById('btn-submit');
+        const uiResultContainer = document.getElementById('result-container');
+        const uiMainContainer = document.getElementById('main-container');
+
+        // Modal Elements
+        const modal = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalButtons = document.getElementById('modal-buttons');
+
+        // --- INIT ---
+        function initApp() {
+            renderGrid();
+            showQuestion(0);
+            updateProgress();
+
+            uiBtnPrev.addEventListener('click', () => {
+                if (currentIndex > 0) showQuestion(currentIndex - 1);
+            });
+            uiBtnNext.addEventListener('click', () => {
+                if (currentIndex < quizData.length - 1) showQuestion(currentIndex + 1);
+            });
+            uiBtnSubmit.addEventListener('click', handleAttemptSubmit);
+        }
+
+        // --- RENDER FUNCTIONS ---
+        function showQuestion(index) {
+            currentIndex = index;
+            const q = quizData[index];
+            
+            uiSectionTitle.innerHTML = q.section;
+            uiCounter.innerText = `Câu ${index + 1}/${quizData.length}`;
+
+            let html = '';
+            if (q.type === 'mcq') {
+                html = `
+                    <div class="text-lg font-medium text-gray-800 mb-6 leading-relaxed">${q.question}</div>
+                    <div class="space-y-3">
+                        ${q.options.map((opt, i) => `
+                            <label class="relative flex items-start cursor-pointer group">
+                                <input type="radio" name="q_${q.id}" value="${i}" class="sr-only radio-custom" 
+                                    onchange="saveAnswer('${q.id}', ${i})" ${userAnswers[q.id] === i ? 'checked' : ''}>
+                                <div class="w-full flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                                    <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center mr-4 flex-shrink-0 bg-white">
+                                        <div class="w-2.5 h-2.5 rounded-full radio-dot bg-transparent"></div>
+                                    </div>
+                                    <span class="text-gray-700">${opt}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (q.type === 'tf') {
+                html = `
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 rounded text-gray-700 leading-relaxed text-sm">
+                        ${q.context}
+                    </div>
+                    <div class="font-bold text-gray-800 mb-4 uppercase text-sm">Chọn Đúng hoặc Sai cho mỗi phát biểu:</div>
+                    <div class="space-y-4">
+                        ${q.statements.map((st, i) => {
+                            const ansKey = `${q.id}-${i}`;
+                            const isTChecked = userAnswers[ansKey] === true ? 'checked' : '';
+                            const isFChecked = userAnswers[ansKey] === false ? 'checked' : '';
+                            return `
+                            <div class="bg-gray-50 p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <span class="text-gray-700 flex-grow pr-4">${st.text}</span>
+                                <div class="flex gap-2 flex-shrink-0">
+                                    <div class="relative">
+                                        <input type="radio" name="tf_${ansKey}" id="${ansKey}_T" value="true" class="sr-only tf-radio" 
+                                            onchange="saveAnswer('${ansKey}', true)" ${isTChecked}>
+                                        <label for="${ansKey}_T" class="cursor-pointer px-4 py-2 border rounded-md font-medium text-sm transition hover:bg-gray-100 flex items-center">
+                                            <i class="fas fa-check mr-1 opacity-50"></i> Đúng
+                                        </label>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="radio" name="tf_${ansKey}" id="${ansKey}_F" value="false" class="sr-only tf-radio-false" 
+                                            onchange="saveAnswer('${ansKey}', false)" ${isFChecked}>
+                                        <label for="${ansKey}_F" class="cursor-pointer px-4 py-2 border rounded-md font-medium text-sm transition hover:bg-gray-100 flex items-center">
+                                            <i class="fas fa-times mr-1 opacity-50"></i> Sai
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        `}).join('')}
+                    </div>
+                `;
+            }
+
+            uiQuestionContent.innerHTML = html;
+            uiBtnPrev.disabled = index === 0;
+            uiBtnNext.disabled = index === quizData.length - 1;
+            
+            // Scroll to top of question content
+            uiQuestionContent.scrollTop = 0;
+            
+            updateGridHighlight();
+        }
+
+        function renderGrid() {
+            uiGrid.innerHTML = quizData.map((q, index) => {
+                let isAnswered = false;
+                if (q.type === 'mcq') {
+                    isAnswered = userAnswers[q.id] !== undefined;
+                } else if (q.type === 'tf') {
+                    // Check if all statements are answered
+                    isAnswered = q.statements.every((_, i) => userAnswers[`${q.id}-${i}`] !== undefined);
+                }
+                
+                const bgClass = isAnswered ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-100';
+                return `<button id="grid-btn-${index}" onclick="showQuestion(${index})" class="w-10 h-10 rounded border font-medium text-sm transition ${bgClass}">${index + 1}</button>`;
+            }).join('');
+        }
+
+        function updateGridHighlight() {
+            quizData.forEach((_, index) => {
+                const btn = document.getElementById(`grid-btn-${index}`);
+                if (btn) {
+                    if (index === currentIndex) {
+                        btn.classList.add('ring-2', 'ring-offset-1', 'ring-yellow-400');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-yellow-400');
+                    }
+                }
+            });
+        }
+
+        function updateProgress() {
+            let answeredQuestions = 0;
+            quizData.forEach(q => {
+                if (q.type === 'mcq') {
+                    if(userAnswers[q.id] !== undefined) answeredQuestions++;
+                } else {
+                    if(q.statements.every((_, i) => userAnswers[`${q.id}-${i}`] !== undefined)) answeredQuestions++;
+                }
+            });
+            document.getElementById('answered-count').innerText = answeredQuestions;
+            document.getElementById('total-count').innerText = quizData.length;
+        }
+
+        // --- LOGIC ---
+        window.saveAnswer = function(id, value) {
+            userAnswers[id] = value;
+            renderGrid();
+            updateGridHighlight();
+            updateProgress();
+        };
+
+        function showCustomModal(title, msg, type = 'alert', onConfirm = null) {
+            modalTitle.innerText = title;
+            modalMessage.innerText = msg;
+            
+            let btnHtml = '';
+            if (type === 'alert') {
+                btnHtml = `<button onclick="closeModal()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Đã hiểu</button>`;
+            } else if (type === 'confirm') {
+                btnHtml = `
+                    <button onclick="closeModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300">Quay lại làm tiếp</button>
+                    <button id="modal-confirm-btn" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"><i class="fas fa-check mr-1"></i> Nộp bài luôn</button>
+                `;
+            }
+            modalButtons.innerHTML = btnHtml;
+            modal.classList.remove('hidden');
+
+            if (type === 'confirm' && onConfirm) {
+                document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+                    closeModal();
+                    onConfirm();
+                });
+            }
+        }
+
+        window.closeModal = function() {
+            modal.classList.add('hidden');
+        }
+
+        function handleAttemptSubmit() {
+            const sName = uiName.value.trim();
+            const sClass = uiClass.value.trim();
+
+            if (!sName || !sClass) {
+                showCustomModal('Thiếu thông tin', 'Vui lòng nhập Họ Tên và Lớp của bạn trước khi nộp bài.');
+                return;
+            }
+
+            // Check completion
+            let totalItems = 0;
+            let answeredItems = 0;
+            quizData.forEach(q => {
+                if(q.type === 'mcq') {
+                    totalItems++;
+                    if(userAnswers[q.id] !== undefined) answeredItems++;
+                } else {
+                    totalItems += q.statements.length;
+                    q.statements.forEach((_, i) => {
+                        if(userAnswers[`${q.id}-${i}`] !== undefined) answeredItems++;
+                    });
+                }
+            });
+
+            if (answeredItems < totalItems) {
+                showCustomModal(
+                    'Chưa làm hết bài', 
+                    `Bạn mới hoàn thành ${answeredItems}/${totalItems} yêu cầu. Các câu chưa làm sẽ bị tính là sai. Bạn có chắc chắn muốn nộp bài?`,
+                    'confirm',
+                    calculateAndShowResult
+                );
+            } else {
+                showCustomModal(
+                    'Xác nhận nộp bài', 
+                    'Bạn đã làm đủ các câu. Xác nhận nộp bài để xem điểm?',
+                    'confirm',
+                    calculateAndShowResult
+                );
+            }
+        }
+
+        function calculateAndShowResult() {
+            isSubmitted = true;
+            let totalScorePoints = 0;
+            let maxPoints = 0; // Each MCQ = 1 pt. Each TF statement = 0.25 pt (so 1 TF question = 1 pt)
+
+            quizData.forEach(q => {
+                if (q.type === 'mcq') {
+                    maxPoints += 1;
+                    if (userAnswers[q.id] === q.correct) {
+                        totalScorePoints += 1;
+                    }
+                } else if (q.type === 'tf') {
+                    maxPoints += q.statements.length; // Count each statement as 1 unit
+                    q.statements.forEach((st, i) => {
+                        if (userAnswers[`${q.id}-${i}`] === st.correct) {
+                            totalScorePoints += 1;
+                        }
+                    });
+                }
+            });
+
+            // Scale to 10
+            const finalScore = ((totalScorePoints / maxPoints) * 10).toFixed(1);
+            
+            // Hide main, show result
+            uiMainContainer.classList.add('hidden');
+            document.querySelector('header #student-info-form').classList.add('hidden');
+            uiResultContainer.classList.remove('hidden');
+
+            // Populate Score
+            document.getElementById('res-name').innerText = uiName.value.trim();
+            document.getElementById('res-class').innerText = uiClass.value.trim();
+            document.getElementById('res-score').innerText = finalScore;
+
+            let remark = "";
+            if (finalScore >= 8.5) remark = "Tuyệt vời! Kiến thức lịch sử của bạn rất xuất sắc 🌟";
+            else if (finalScore >= 6.5) remark = "Khá tốt! Cố gắng ôn tập thêm một chút nữa nhé 👍";
+            else if (finalScore >= 5.0) remark = "Đạt yêu cầu. Bạn cần xem lại phần giải thích kỹ hơn 📚";
+            else remark = "Chưa đạt. Hãy đọc kỹ lại nội dung bài học và làm lại nhé 💪";
+            document.getElementById('res-remark').innerText = remark;
+
+            // Generate Review Content
+            generateReviewContent();
+        }
+
+        function generateReviewContent() {
+            const reviewContainer = document.getElementById('review-content');
+            let html = '';
+
+            quizData.forEach((q, index) => {
+                if (q.type === 'mcq') {
+                    const uAns = userAnswers[q.id];
+                    const isCorrect = uAns === q.correct;
+                    const badgeClass = isCorrect ? 'bg-green-100 text-green-800 border-green-200' : 'bg-red-100 text-red-800 border-red-200';
+                    const icon = isCorrect ? '<i class="fas fa-check-circle text-green-600"></i>' : '<i class="fas fa-times-circle text-red-600"></i>';
+                    
+                    let optsHtml = q.options.map((opt, i) => {
+                        let optStyle = "text-gray-600";
+                        if (i === q.correct) optStyle = "font-bold text-green-600 bg-green-50 p-2 rounded";
+                        else if (i === uAns && !isCorrect) optStyle = "text-red-600 line-through bg-red-50 p-2 rounded";
+                        return `<div class="mb-1 ${optStyle}">${opt}</div>`;
+                    }).join('');
+
+                    html += `
+                        <div class="border rounded-xl overflow-hidden shadow-sm">
+                            <div class="p-3 border-b bg-gray-50 flex justify-between items-center">
+                                <span class="font-bold text-gray-700">Câu ${index + 1}</span>
+                                <span class="text-sm px-2 py-1 rounded border ${badgeClass}">${icon} ${isCorrect ? 'Đúng' : 'Sai'}</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="font-medium text-gray-800 mb-3">${q.question}</div>
+                                <div class="ml-4 mb-4 border-l-2 pl-3 border-gray-200 space-y-1">
+                                    ${optsHtml}
+                                </div>
+                                <div class="bg-blue-50 border border-blue-100 p-3 rounded text-sm text-blue-900">
+                                    <b class="text-blue-700"><i class="fas fa-lightbulb"></i> Giải thích:</b> ${q.explanation}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (q.type === 'tf') {
+                    let stHtml = q.statements.map((st, i) => {
+                        const uAns = userAnswers[`${q.id}-${i}`];
+                        const isCorrect = uAns === st.correct;
+                        const icon = isCorrect ? '<i class="fas fa-check text-green-500"></i>' : '<i class="fas fa-times text-red-500"></i>';
+                        
+                        let ansStr = uAns === undefined ? "Chưa làm" : (uAns ? "Đúng" : "Sai");
+                        let ansColor = isCorrect ? 'text-green-600' : 'text-red-600';
+                        if(uAns === undefined) ansColor = 'text-gray-400';
+
+                        return `
+                            <div class="mb-4 pb-4 border-b last:border-0 last:mb-0 last:pb-0">
+                                <div class="flex gap-2 items-start mb-2">
+                                    <div class="mt-1">${icon}</div>
+                                    <div>
+                                        <div class="text-gray-800">${st.text}</div>
+                                        <div class="text-xs mt-1">
+                                            <span class="text-gray-500">Bạn chọn:</span> <span class="font-bold ${ansColor}">${ansStr}</span> | 
+                                            <span class="text-gray-500">Đáp án:</span> <span class="font-bold text-blue-600">${st.correct ? 'Đúng' : 'Sai'}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ml-6 text-sm text-gray-600 bg-gray-100 p-2 rounded italic">
+                                    <span class="font-semibold not-italic text-gray-700">Giải thích:</span> ${st.exp}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    html += `
+                        <div class="border rounded-xl overflow-hidden shadow-sm">
+                            <div class="p-3 border-b bg-gray-50 flex justify-between items-center">
+                                <span class="font-bold text-gray-700">Câu ${index + 1} (Đọc hiểu Đúng/Sai)</span>
+                                <span class="text-sm px-2 py-1 rounded border bg-gray-200 text-gray-700"><i class="fas fa-list"></i> ${q.statements.length} ý</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="bg-yellow-50 p-3 rounded mb-4 text-sm text-gray-700 border-l-4 border-yellow-400">
+                                    ${q.context}
+                                </div>
+                                <div>
+                                    ${stHtml}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            reviewContainer.innerHTML = html;
+        }
+
+        // Start
+        initApp();
+    </script>
+</body>
+</html>
